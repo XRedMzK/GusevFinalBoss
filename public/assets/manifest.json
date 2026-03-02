@@ -1,0 +1,42 @@
+{
+  "ui": {
+    "background": {
+      "app": "/assets/ui/backgrounds/app-bg.png",
+      "board": "/assets/ui/backgrounds/board-overlay.svg"
+    },
+    "tools": {
+      "plow": "/assets/ui/icons/tools/plow.png",
+      "plant": "/assets/ui/icons/tools/plant.png",
+      "water": "/assets/ui/icons/tools/water.png",
+      "collect": "/assets/ui/icons/tools/collect.png",
+      "sell": "/assets/ui/icons/tools/sell.png",
+      "fuse": "/assets/ui/icons/tools/fuse.png",
+      "specialBreed": "/assets/ui/icons/tools/special-breed.png"
+    },
+    "status": {
+      "needs_water": "/assets/ui/icons/status/needs-water.png",
+      "growing": "/assets/ui/icons/status/growing.png",
+      "mature": "/assets/ui/icons/status/mature.png",
+      "thirsty": "/assets/ui/icons/status/thirsty.png"
+    }
+  },
+  "flowers": {
+    "fire": "/assets/flowers/fire_flower.png",
+    "water": "/assets/flowers/water_flower.png",
+    "earth": "/assets/flowers/earth_flower.png",
+    "air": "/assets/flowers/air_flower.png",
+    "tier2": "/assets/flowers/tier2-default.png",
+    "tier3": "/assets/flowers/tier3-default.png",
+    "tier4": "/assets/flowers/tier4-default.png",
+    "unknown": "/assets/flowers/unknown_flower.png"
+  },
+  "audio": {
+    "click": "/assets/audio/click.mp3",
+    "grow": "/assets/audio/grow.mp3",
+    "collect": "/assets/audio/collect.mp3"
+  },
+  "fonts": {
+    "title": "/assets/fonts/title.woff2",
+    "body": "/assets/fonts/body.woff2"
+  }
+}

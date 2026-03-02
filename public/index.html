@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BlendFlowers v0.1</title>
+    <link rel="icon" type="image/png" href="/assets/flowers/fire_flower.png" />
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="topbar card">
+        <div>
+          <h1>BlendFlowers</h1>
+          <p id="authUser" class="muted auth-user"></p>
+          <p id="goalText" class="muted">Цель: открыть первый четвертичный цветок</p>
+          <div class="goal-progress-wrap" aria-hidden="true">
+            <div class="goal-progress-track">
+              <div id="goalProgressFill" class="goal-progress-fill"></div>
+            </div>
+            <span id="goalProgressText" class="goal-progress-text">0%</span>
+          </div>
+          <div id="activeToolChip" class="active-tool-chip">Инструмент: Плуг</div>
+        </div>
+        <div class="topbar-stats">
+          <div class="stat" data-kind="coins">
+            <span class="label">Монеты</span>
+            <strong id="coinsValue">0</strong>
+          </div>
+          <div class="stat" data-kind="discovered">
+            <span class="label">Открыто</span>
+            <strong id="discoveredValue">0/0</strong>
+          </div>
+          <div class="stat" data-kind="prestige">
+            <span class="label">Престиж</span>
+            <strong id="prestigeValue">0</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="layout-grid">
+        <section class="panel card left-panel">
+          <section class="bento-card tools-card">
+            <h2>Инструменты</h2>
+            <div id="toolButtons" class="tool-buttons"></div>
+            <div class="tool-toggles">
+              <button id="cleanFieldToggle" class="btn">Чистое поле: OFF</button>
+            </div>
+          </section>
+
+          <section class="bento-card seeds-card">
+            <h3>Семена</h3>
+            <div id="seedList" class="seed-list"></div>
+          </section>
+
+          <section class="bento-card shop-card">
+            <h3>Магазин</h3>
+            <div id="shopList" class="shop-list"></div>
+          </section>
+
+          <section class="bento-card actions-card">
+            <h3>Действия</h3>
+            <div class="panel-actions">
+              <button id="expandBtn" class="btn">Расширить поле</button>
+              <button id="prestigeBtn" class="btn">Престиж</button>
+              <button id="leaderboardBtn" class="btn">Лидеры</button>
+              <button id="logoutBtn" class="btn danger">Выйти из аккаунта</button>
+            </div>
+          </section>
+        </section>
+
+        <section class="board-wrap card">
+          <h2>Поле</h2>
+          <p id="tutorialHint" class="tutorial"></p>
+          <p id="actionHint" class="action-hint"></p>
+          <div id="board" class="board"></div>
+          <aside id="mobileDetailsSheet" class="details-sheet" hidden>
+            <div class="details-sheet-header">
+              <strong>Детали клетки</strong>
+              <button id="closeDetailsSheet" class="btn">Закрыть</button>
+            </div>
+            <div id="cellDetailsMobile" class="cell-details"></div>
+          </aside>
+        </section>
+
+        <section id="infoPanel" class="panel card">
+          <h2>Детали клетки</h2>
+          <div id="cellDetails" class="cell-details"></div>
+
+          <div id="infoTabs" class="panel-tabs">
+            <button class="tab-btn active" data-info-tab-btn="almanac">◈ Альманах</button>
+            <button class="tab-btn" data-info-tab-btn="quests">✓ Квесты</button>
+            <button class="tab-btn" data-info-tab-btn="log">≡ Лог</button>
+          </div>
+
+          <section class="tab-panel is-active" data-info-tab-panel="almanac">
+            <div id="almanacFilters" class="almanac-filters">
+              <button class="filter-btn active" data-almanac-filter="all">Все</button>
+              <button class="filter-btn" data-almanac-filter="discovered">Открытые</button>
+              <button class="filter-btn" data-almanac-filter="unknown">Неоткрытые</button>
+            </div>
+            <div id="almanac" class="almanac"></div>
+          </section>
+
+          <section class="tab-panel" data-info-tab-panel="quests">
+            <div id="quests" class="quests"></div>
+          </section>
+
+          <section class="tab-panel" data-info-tab-panel="log">
+            <div id="log" class="log"></div>
+          </section>
+        </section>
+      </section>
+    </main>
+
+    <div id="authModal" class="auth-modal" hidden>
+      <div class="auth-dialog card" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+        <h2 id="authTitle">Аккаунт</h2>
+        <p class="muted auth-subtitle">Войди или создай аккаунт, чтобы продолжить игру с твоим прогрессом.</p>
+        <div id="authTabs" class="auth-tabs">
+          <button class="btn auth-tab active" data-auth-tab="login">Вход</button>
+          <button class="btn auth-tab" data-auth-tab="register">Регистрация</button>
+        </div>
+
+        <form id="loginForm" class="auth-form">
+          <label for="loginUsername">Ник</label>
+          <input id="loginUsername" name="username" type="text" autocomplete="username" required />
+          <label for="loginPassword">Пароль</label>
+          <input id="loginPassword" name="password" type="password" autocomplete="current-password" required />
+          <button id="loginSubmit" type="submit" class="btn auth-submit">Войти</button>
+        </form>
+
+        <form id="registerForm" class="auth-form" hidden>
+          <label for="registerUsername">Ник</label>
+          <input id="registerUsername" name="username" type="text" autocomplete="username" required />
+          <label for="registerPassword">Пароль</label>
+          <input id="registerPassword" name="password" type="password" autocomplete="new-password" required />
+          <button id="registerSubmit" type="submit" class="btn auth-submit">Создать аккаунт</button>
+        </form>
+
+        <p id="authError" class="auth-error" aria-live="polite"></p>
+      </div>
+    </div>
+
+    <div id="leaderboardModal" class="leaderboard-modal" hidden>
+      <div class="leaderboard-dialog card" role="dialog" aria-modal="true" aria-labelledby="leaderboardTitle">
+        <div class="leaderboard-head">
+          <h2 id="leaderboardTitle">Таблица лидеров</h2>
+          <button id="closeLeaderboardModal" class="btn">Закрыть</button>
+        </div>
+        <p class="muted leaderboard-subtitle">Сортировка: сначала престиж, затем монеты.</p>
+        <div class="leaderboard-table-wrap">
+          <table class="leaderboard-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Ник</th>
+                <th>Монеты</th>
+                <th>Престиж</th>
+              </tr>
+            </thead>
+            <tbody id="leaderboardBody">
+              <tr>
+                <td colspan="4" class="leaderboard-empty">Загрузка...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div id="toastHost" class="toast-host" aria-live="polite" aria-atomic="false"></div>
+
+    <script src="/js/app.js"></script>
+  </body>
+</html>
